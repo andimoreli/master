@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+    <title>Círculo Cromático Interactivo</title>
+	
+    <style>
+	    .menu {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #2b587d;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            border: 0;
+            cursor: pointer;
+        }
+		
+        .menu:hover {
+            background: #5F98BF;
+        }
+
+        .wrap {
+            width: min(1100px, 96%);
+            margin: 25px auto;
+            background: #fff;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 14px 45px #23445b20;
+            border: 1px solid #dce7ee;
+        }
+		
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            display: grid;
+			grid-template-columns: 1.2fr .8fr;
+            flex-direction: row;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        canvas {
+            cursor: crosshair;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-panel {
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .color-preview {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            background-color: #fff;
+            transition: background-color 0.2s ease;
+        }
+		
+		.details {
+            border: 1px solid #dbe6ed;
+            border-radius: 16px;
+            padding: 22px;
+            background: #f9fbfc;
+        }
+		
+		.details h2 {
+            margin: 0 0 15px;
+        }
+		
+		.row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e4ebef;
+        }
+		
+        .row:last-child {
+            border-bottom: 0;
+        }
+		
+        .row b {
+            font-family: Consolas, monospace;
+            font-weight: 600;
+        }
+
+		.color-name {
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 1px 3px #0008;
+        }
+		
+		.picker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .picker input {
+            width: 55px;
+            height: 40px;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+		
+		.copy {
+            margin-top: 15px;
+            width: 100%;
+            padding: 11px;
+            border: 0;
+            border-radius: 9px;
+            background: #2b587d;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+		
+		.header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+		
+        .header h1 {
+            margin: 0;
+			margin-bottom: 20px;
+            font-size: 24px;
+        }
+		
+		.caption {
+            text-align: center;
+            color: #78909c;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+		
+		.wheel {
+		    aspect-ratio: 1;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+		}
+		
+		.footer {
+			text-align: center;
+			padding: 20px;
+			margin-top: 30px;
+			color: #777;
+			font-size: 13px;
+		}
+    </style>
+</head>
+<body>
+	<main class="wrap">
+		<a href="index.html" class="menu">🏠 Menu</a>
+		<a href="calendar.html" class="menu">📅 Calendar</a>
+		<a href="clock.html" class="menu">🕐 Clock</a>
+		<h1>🎨 Colors</h1>
+		<div class="header">
+			<p>Interactive Color Wheel</p>
+			<!-- Panel para seleccionar un color personalizado -->
+			<div class="picker">
+				<span>Custom color</span>
+				<input type="color" id="custom" value="#3498DB">
+			</div>           
+		</div>
+		<div class="container">
+			<!-- Elemento Canvas donde se dibuja el círculo -->
+			<div class="info-panel">
+				<canvas class = "wheel" id="colorWheel" width="380" height="380"></canvas>
+				<div class="caption">Color wheel · click on a gradient to view its characteristics</div>
+			</div>
+			
+			<!-- Panel de información del color seleccionado -->
+			<div class="info-panel">
+				<section class="details">
+					<h2>Selected color</h2>
+					<div id="preview" class="color-preview">
+						<div class="color-name" id="sample"><span id="name">Color</span></div>
+					</div>
+					<div class="row"><span>HEX</span><span id="hexText">#FFFFFF</span></div>
+					<div class="row"><span>RGB</span><span id="rgbText">rgb(255, 255, 255)</span></div>
+					<div class="row"><span>HSL</span><span id="hslText">hsl(0, 0%, 100%)</span></div>
+					<div class="row"><span>HSV</span><span id="hsvText"></span></div>
+					<div class="row"><span>CMYK</span><span id="cmykText"></span></div>
+					<div class="row"><span>Family</span><span id="family"></span></div>
+					<div class="row"><span>Brightness</span><span id="light"></span></div>
+					<button class="copy" onclick="copiar()">Copy HEX</button>
+				</section>
+			</div>
+		</div>
+	</main>	
+    <script>
+        const canvas = document.getElementById('colorWheel');
+        const ctx = canvas.getContext('2d');
+        const radius = canvas.width / 2;
+
+		document.getElementById('custom').oninput = e => mostrarDP(e.target.value);
+
+        // Dibujar el círculo cromático usando HSL
+        for (let x = 0; x < canvas.width; x++) {
+            for (let y = 0; y < canvas.height; y++) {
+                // Calcular coordenadas relativas al centro
+                let dx = x - radius;
+                let dy = y - radius;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Si está dentro del círculo, calculamos el color
+                if (distance <= radius) {
+                    // Calcular el ángulo (Hue / Tono) entre 0 y 360 grados
+                    let angle = Math.atan2(dy, dx) * (180 / Math.PI);
+                    if (angle < 0) angle += 360;
+
+                    // Calcular la saturación basada en la distancia al centro
+                    let saturation = (distance / radius) * 100;
+
+                    // Dibujar el píxel con Luminosidad fija al 50%
+                    ctx.fillStyle = `hsl(${angle}, ${saturation}%, 50%)`;
+                    ctx.fillRect(x, y, 1, 1);
+                } else {
+                    // Fondo transparente o blanco fuera del círculo
+                    ctx.fillStyle = 'rgba(0,0,0,0)';
+                    ctx.fillRect(x, y, 1, 1);
+                }
+            }
+        }
+
+        // Evento de clic en el canvas
+        canvas.addEventListener('click', function(event) {
+            // Obtener coordenadas del clic relativas al canvas
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            // Obtener los datos del píxel (RGBA)
+            const pixel = ctx.getImageData(x, y, 1, 1).data;
+            
+            // Si el píxel es transparente (fuera del círculo), no hacer nada
+            if (pixel[3] === 0) return;
+
+            const r = pixel[0];
+            const g = pixel[1];
+            const b = pixel[2];
+
+			mostrar(r, g, b);
+        });
+
+        // Función matemática para convertir RGB a HSL
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            let max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0; // acromático
+            } else {
+                let d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+
+            return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+        }
+		
+		// Función para Obtener la Familia
+		function family(h) {
+            if (h < 15 || h >= 345) return 'Rojo';
+            if (h < 45) return 'Naranja';
+            if (h < 75) return 'Amarillo';
+            if (h < 165) return 'Verde';
+            if (h < 195) return 'Cian';
+            if (h < 255) return 'Azul';
+            if (h < 285) return 'Violeta';
+            if (h < 345) return 'Magenta';
+            return 'Color neutro';
+        }
+		
+		// Función para Obtener el código del color
+		function conv(r, g, b) {
+            r /= 255;
+            g /= 255;
+            b /= 255;
+            let max = Math.max(r, g, b);
+            let min = Math.min(r, g, b);
+            let d = max - min;
+            let l = (max + min) / 2;
+            let s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+            let h = 0;
+            if (d) {
+                if (max === r) {
+                    h = ((g - b) / d) % 6;
+                } else if (max === g) {
+                    h = (b - r) / d + 2;
+                } else {
+                    h = (r - g) / d + 4;
+                }
+                h *= 60;
+                if (h < 0) {
+                    h += 360;
+                }
+            }
+            let v = max;
+            let sv = max === 0 ? 0 : d / max;
+            let k = 1 - max;
+            let ck = k === 1 ? 0 : (1 - r - k) / k;
+            let cm = k === 1 ? 0 : (1 - g - k) / k;
+            let cy = k === 1 ? 0 : (1 - b - k) / k;
+            return {
+                h: Math.round(h),
+                s: Math.round(s * 100),
+                l: Math.round(l * 100),
+                v: Math.round(v * 100),
+                sv: Math.round(sv * 100),
+                c: Math.round(ck * 100),
+                m: Math.round(cm * 100),
+                y: Math.round(cy * 100),
+                k: Math.round(k * 100)
+            };
+        }
+		
+		// Función para el Data Picker donde selecciona "Color personalizado"
+		function mostrarDP(hex) {
+			hex = hex.toUpperCase();
+            let { r, g, b } = hexRgb(hex);
+			
+			mostrar(r, g, b);
+		}	
+		
+		// Función para mostrar las características del Color
+		function mostrar(r, g, b) {
+			let v = conv(r, g, b);
+
+            // 1. Formatear RGB
+            const rgbColor = `rgb(${r}, ${g}, ${b})`;
+
+            // 2. Convertir y formatear HEX
+            const hexColor = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+
+            // 3. Convertir y formatear HSL
+            const hslColor = rgbToHsl(r, g, b);
+
+			// 4. Convertir y formatear HSV
+            const hsvColor = `hsv(${v.h}, ${v.sv}%, ${v.v}%)`;
+            
+			// 5. Convertir y formatear CMYK
+			const cmykColor = `cmyk(${v.c}%, ${v.m}%, ${v.y}%, ${v.k}%)`;
+
+            // Actualizar la interfaz con las características
+            document.getElementById('preview').style.backgroundColor = rgbColor;
+			document.getElementById('name').textContent = family(v.h);
+            document.getElementById('hexText').innerText = hexColor;
+            document.getElementById('rgbText').innerText = rgbColor;
+            document.getElementById('hslText').innerText = hslColor;
+			document.getElementById('hsvText').innerText = hsvColor;
+			document.getElementById('cmykText').innerText = cmykColor;
+			document.getElementById('family').textContent = family(v.h);
+			document.getElementById('light').textContent = v.l < 25 ? 'Muy oscuro' : v.l < 50 ? 'Oscuro' : v.l < 75 ? 'Claro' : 'Muy claro';
+		}
+		
+		// Función para Obtener los valores del HEX
+		function hexRgb(h) {
+            h = h.replace('#', '');
+            return {
+                r: parseInt(h.slice(0, 2), 16),
+                g: parseInt(h.slice(2, 4), 16),
+                b: parseInt(h.slice(4, 6), 16)
+            };
+        }
+		
+		// Función para copiar al portapapeles el HEX del color seleccionado
+	    function copiar() {
+            navigator.clipboard.writeText(document.getElementById('hexText').textContent);
+            alert('HEX copied to clipboard');
+        }
+    </script>
+</body>
+</html>
