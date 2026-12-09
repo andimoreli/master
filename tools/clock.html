@@ -21,20 +21,23 @@
             justify-content: center;
             color: #18324a;
         }
-        .menu {
+	    .menu {
             display: inline-block;
-            padding: 8px 14px;
-            border-radius: 8px;
-            background: #2b587d;
-            color: #fff;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
             text-decoration: none;
-            font-weight: 700;
-            border: 0;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
             cursor: pointer;
         }
+		
         .menu:hover {
-            background: #5F98BF;
-        }		
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
+        }	
         .wrap {
             width: min(850px, 94%);
             background: #fff;
@@ -217,7 +220,14 @@
 				font-size: 19px;
 			}
 		}
-			
+
+        /* Responsivo para pantallas pequeñas */
+        @media (max-width: 640px) {
+            body { padding: 20px 10px; }
+            .section-row { padding: 16px; }
+            .links-grid { grid-template-columns: 1fr; }
+        }
+		
 		.footer {
 			text-align: center;
 			padding: 20px;
@@ -229,9 +239,10 @@
 </head>
 <body>
     <main class="wrap">
-		<a href="index.html" class="menu">🏠 Menu</a>
+		<a href="index.html" class="menu">🏠 Tools</a>
 		<a href="colors.html" class="menu">🎨 Colors</a>
 		<a href="calendar.html" class="menu">📅 Calendar</a>
+		<a href="emojis.html" class="menu">🏄 Emojis</a>
         <h1>🕐 Clock</h1>
         <div class="clock">
             <div class="num" style="--r:0deg">12</div>

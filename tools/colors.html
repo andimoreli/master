@@ -9,20 +9,22 @@
     <style>
 	    .menu {
             display: inline-block;
-            padding: 8px 14px;
-            border-radius: 8px;
-            background: #2b587d;
-            color: #fff;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
             text-decoration: none;
-            font-weight: 700;
-            border: 0;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
             cursor: pointer;
         }
 		
         .menu:hover {
-            background: #5F98BF;
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
         }
-
+		
         .wrap {
             width: min(1100px, 96%);
             margin: 25px auto;
@@ -173,6 +175,56 @@
             margin: auto;
             position: relative;
 		}
+
+        /* Estilo base de las tarjetas de URL */
+        .link-card {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            background-color: var(--bg-main);
+            border: 2px solid transparent; /* Reserva el espacio para que no brinque al hacer hover */
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.25s ease;
+        }
+
+        .link-card .title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .link-card .url-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* EFECTO HOVER SOLICITADO: Fondo celeste claro y borde celeste */
+        .link-card:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--hover-border);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+        }
+
+        .link-card:hover .title {
+            color: var(--hover-text);
+        }
+
+        .link-card:hover .url-text {
+            color: #0284c7;
+        }
+
+        /* Responsivo para pantallas pequeñas */
+        @media (max-width: 640px) {
+            body { padding: 20px 10px; }
+            .section-row { padding: 16px; }
+            .links-grid { grid-template-columns: 1fr; }
+        }
 		
 		.footer {
 			text-align: center;
@@ -185,9 +237,10 @@
 </head>
 <body>
 	<main class="wrap">
-		<a href="index.html" class="menu">🏠 Menu</a>
+		<a href="index.html" class="menu">🛠️ Tools</a>
 		<a href="calendar.html" class="menu">📅 Calendar</a>
 		<a href="clock.html" class="menu">🕐 Clock</a>
+		<a href="emojis.html" class="menu">🏄 Emojis</a>
 		<h1>🎨 Colors</h1>
 		<div class="header">
 			<p>Interactive Color Wheel</p>

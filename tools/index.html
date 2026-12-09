@@ -115,15 +115,24 @@
             line-height: 1.45;
         }
 
-        .open {
+	    .open {
             display: inline-block;
-            background: #2b587d;
-            color: white;
-            border-radius: 9px;
-            padding: 9px 16px;
-            font-weight: 600;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
+            text-decoration: none;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
+            cursor: pointer;
         }
-
+		
+        .open:hover {
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
+        }
+		
         .footer {
             text-align: center;
             margin-top: 28px;
@@ -145,6 +154,56 @@
             h1 {
                 font-size: 28px;
             }
+        }
+
+        /* Estilo base de las tarjetas de URL */
+        .link-card {
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            background-color: var(--bg-main);
+            border: 2px solid transparent; /* Reserva el espacio para que no brinque al hacer hover */
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.25s ease;
+        }
+
+        .link-card .title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .link-card .url-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* EFECTO HOVER SOLICITADO: Fondo celeste claro y borde celeste */
+        .link-card:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--hover-border);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+        }
+
+        .link-card:hover .title {
+            color: var(--hover-text);
+        }
+
+        .link-card:hover .url-text {
+            color: #0284c7;
+        }
+
+        /* Responsivo para pantallas pequeñas */
+        @media (max-width: 640px) {
+            body { padding: 20px 10px; }
+            .section-row { padding: 16px; }
+            .links-grid { grid-template-columns: 1fr; }
         }
 		
 		.footer {
@@ -205,6 +264,20 @@
                 </div>
                 <div class="title">
                     Clock
+                </div>
+                <div class="desc">
+                    Real-time analog and digital clock
+                </div>
+                <span class="open">
+                    Open →
+                </span>
+            </a>
+			<a class="card" href="emojis.html">
+                <div class="icon">
+                    🏄
+                </div>
+                <div class="title">
+                    Emojis
                 </div>
                 <div class="desc">
                     Real-time analog and digital clock
