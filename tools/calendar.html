@@ -21,19 +21,22 @@
             align-items: center;
             justify-content: center;
         }
-        .menu {
+	    .menu {
             display: inline-block;
-            padding: 8px 14px;
-            border-radius: 8px;
-            background: #2b587d;
-            color: #fff;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
             text-decoration: none;
-            font-weight: 700;
-            border: 0;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
             cursor: pointer;
         }
+		
         .menu:hover {
-            background: #5F98BF;
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
         }		
         .wrap {
             width: min(1000px, 96%);
@@ -167,21 +170,22 @@
                 min-width: 120px;
             }
         }
-		
+	
 		.footer {
 			text-align: center;
 			padding: 20px;
 			margin-top: 30px;
 			color: #777;
 			font-size: 13px;
-		}
+		}				
     </style>
 </head>
 <body>
     <main class="wrap">
-		<a href="index.html" class="menu">🏠 Menu</a>
+		<a href="index.html" class="menu">🛠️ Tools</a>
 		<a href="colors.html" class="menu">🎨 Colors</a>
 		<a href="clock.html" class="menu">🕐 Clock</a>	
+		<a href="emojis.html" class="menu">🏄 Emojis</a>
         <div class="filters">
             <label>
                 Month
