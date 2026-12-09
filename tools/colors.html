@@ -25,6 +25,27 @@
             border-color: #B8D9EC;
         }
 		
+		.wheel {
+		    aspect-ratio: 1;
+            border-radius: 50%;
+            margin: auto;
+            position: relative;
+			border: 5px solid #B8D9EC; /* Borde celeste claro */
+		}
+
+        .wheel:hover {
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
+        }
+		
+		.caption {
+            text-align: center;
+            color: #151AEA;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+		
         .wrap {
             width: min(1100px, 96%);
             margin: 25px auto;
@@ -161,64 +182,7 @@
 			margin-bottom: 20px;
             font-size: 24px;
         }
-		
-		.caption {
-            text-align: center;
-            color: #78909c;
-            margin-top: 10px;
-            font-size: 13px;
-        }
-		
-		.wheel {
-		    aspect-ratio: 1;
-            border-radius: 50%;
-            margin: auto;
-            position: relative;
-		}
-
-        /* Estilo base de las tarjetas de URL */
-        .link-card {
-            display: flex;
-            flex-direction: column;
-            padding: 16px;
-            background-color: var(--bg-main);
-            border: 2px solid transparent; /* Reserva el espacio para que no brinque al hacer hover */
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.25s ease;
-        }
-
-        .link-card .title {
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-
-        .link-card .url-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* EFECTO HOVER SOLICITADO: Fondo celeste claro y borde celeste */
-        .link-card:hover {
-            background-color: var(--hover-bg);
-            border-color: var(--hover-border);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
-        }
-
-        .link-card:hover .title {
-            color: var(--hover-text);
-        }
-
-        .link-card:hover .url-text {
-            color: #0284c7;
-        }
-
+  
         /* Responsivo para pantallas pequeñas */
         @media (max-width: 640px) {
             body { padding: 20px 10px; }
@@ -241,20 +205,21 @@
 		<a href="calendar.html" class="menu">📅 Calendar</a>
 		<a href="clock.html" class="menu">🕐 Clock</a>
 		<a href="emojis.html" class="menu">🏄 Emojis</a>
+		<a href="ascii.html" class="menu">🔷 ASCII Code</a>
 		<h1>🎨 Colors</h1>
 		<div class="header">
 			<p>Interactive Color Wheel</p>
 			<!-- Panel para seleccionar un color personalizado -->
 			<div class="picker">
-				<span>Custom color</span>
-				<input type="color" id="custom" value="#3498DB">
+				<span class="caption">Custom color · click here →</span>
+				<input class="caption" type="color" id="custom" value="#3498DB">
 			</div>           
 		</div>
 		<div class="container">
 			<!-- Elemento Canvas donde se dibuja el círculo -->
 			<div class="info-panel">
-				<canvas class = "wheel" id="colorWheel" width="380" height="380"></canvas>
 				<div class="caption">Color wheel · click on a gradient to view its characteristics</div>
+				<canvas class = "wheel" id="colorWheel" width="380" height="380"></canvas>
 			</div>
 			
 			<!-- Panel de información del color seleccionado -->
