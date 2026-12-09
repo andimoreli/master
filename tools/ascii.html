@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<title>ASCII Code</title>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b587d'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E%23%3C/text%3E%3C/svg%3E">
+	
+	<style>
+		.menu {
+            display: inline-block;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
+            text-decoration: none;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
+            cursor: pointer;
+        }
+		
+        .menu:hover {
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
+        }
+		
+		*{box-sizing:border-box}
+		
+		body{margin:0;min-height:100vh;padding:35px 15px;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#eaf3fa,#f8fafc);color:#18324a}
+		
+		.container{width:min(1280px,98%);margin:auto;padding:38px;background:#fff;border:1px solid #d9e5ee;border-radius:24px;box-shadow:0 18px 50px #23445b1c}
+		.brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+		.brandIcon{width:66px;height:66px;border-radius:18px;background:#2b587d;color:#fff;display:grid;place-items:center;font-size:35px;box-shadow:0 8px 18px #2b587d35;flex:0 0 auto}
+		
+		h1{margin:0;font-size:34px}
+		
+		.subtitle{margin:5px 0 0;color:#6c8292}
+		
+		.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 14px}
+		
+		input[type=search]{flex:1 1 280px;min-width:0;padding:12px 15px;border:1px solid #cbdce8;border-radius:9px;font-size:15px;outline:none}
+		
+		input[type=search]:focus{border-color:#8fc5e5;box-shadow:0 0 0 3px #b8d9ec55}
+		
+		.action{background:#e2ecf4;color:#426783;padding:11px 15px;font-weight:600;border-radius:8px;border:1px solid #b8d9ec;cursor:pointer;transition:.2s}
+		.action:hover{background:#d6eaf5;transform:translateY(-2px)}.info{color:#718594;font-size:14px;margin:10px 0 16px}
+		.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:#718594;font-size:13px;margin:0 0 18px}.legend span{display:inline-flex;align-items:center;gap:6px}
+		.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:#91b8d2}.dot.control{background:#d5a86b}.dot.extended{background:#90bba5}
+		
+		.ascii-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+		
+		.ascii-card{min-width:0;min-height:67px;display:flex;align-items:center;gap:10px;padding:9px 11px;background:linear-gradient(180deg,#fff,#f8fbfd);border:1px solid #dce6ed;border-radius:11px;cursor:pointer;text-align:left;color:inherit;transition:.18s}
+		
+		.ascii-card:hover{background:#eef8fd;border-color:#a9d4eb;transform:translateY(-2px);box-shadow:0 8px 16px #23445b14}
+		
+		.code{flex:0 0 34px;color:#7893a7;font:600 12px Consolas,monospace;text-align:center;background:#edf3f7;border-radius:6px;padding:5px 2px}.symbol{flex:0 0 34px;min-width:34px;text-align:center;font-size:24px;font-family:"Segoe UI Symbol","Segoe UI",Arial,sans-serif;color:#2b587d;line-height:1.15}
+		.details{min-width:0;display:flex;flex-direction:column;gap:3px}.value{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+		.description{font-size:11px;color:#8294a1;line-height:1.25;overflow-wrap:anywhere}
+		.control-card .symbol{font-size:12px;color:#a77b43}.extended-card .symbol{color:#477c68}
+		.empty{display:none;padding:25px;text-align:center;color:#718594}.footer{text-align:center;padding:20px 0 0;margin-top:28px;color:#8a9aa5;font-size:13px}
+		.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#23445b;color:#fff;padding:11px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #23445b35}.toast.show{opacity:1}
+		@media(max-width:1050px){.ascii-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+		
+		@media(max-width:780px){body{padding:18px 8px}.container{padding:25px 18px}.ascii-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+		
+		@media(max-width:560px){.container{padding:20px 13px}.brandIcon{width:54px;height:54px;font-size:28px}h1{font-size:27px}.ascii-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ascii-card{padding:8px 7px;gap:6px}.code{flex-basis:30px;font-size:11px}.symbol{flex-basis:27px;min-width:27px;font-size:21px}.value{font-size:12px}.description{font-size:10px}}
+	</style>
+	</head>
+	<body>
+		<main class="container">
+			<a href="index.html" class="menu">🛠️ Tools</a>
+			<a href="colors.html" class="menu">🎨 Colors</a>
+			<a href="calendar.html" class="menu">📅 Calendar</a>
+			<a href="clock.html" class="menu">🕐 Clock</a>
+			<a href="emojis.html" class="menu">🏄 Emojis</a>
+			<p> </p>		
+			<header class="brand">
+				<div class="brandIcon">#</div><div>
+				<h1>ASCII Code</h1>
+				<p class="subtitle">Table of characters, symbols, and control codes</p></div>
+			</header>
+			<div class="toolbar">
+				<input id="search" type="search" placeholder="Search by code, character, or description…" aria-label="Search for ASCII codes">
+				<button class="action" id="copyAll" type="button">Copy table</button>
+			</div>
+			<p class="info"><span id="count">255</span> codes · Click on an item to copy its information.</p><div class="legend"><span><i class="dot control"></i>Control codes</span><span><i class="dot"></i>ASCII characters</span><span><i class="dot extended"></i>Extended characters</span></div>
+			<section class="ascii-grid" id="asciiGrid" aria-label="Tabla de códigos ASCII en cinco columnas"></section><p class="empty" id="empty">No codes were found.</p>
+		</main>
+		<footer class="footer">Codes 1–127 correspond to the ASCII set. Codes 128–255 are displayed according to the provided extended table.<br><br>© 2026 Amara. All rights reserved.</footer>
+		<div class="toast" id="toast" role="status">¡Copiado!</div>
+		<script>
+			const asciiData=[{"code": 33, "value": "!", "description": "Printable character", "type": "Carácter"}, {"code": 34, "value": "\"", "description": "Printable character", "type": "Carácter"}, {"code": 35, "value": "#", "description": "Printable character", "type": "Carácter"}, {"code": 36, "value": "$", "description": "Printable character", "type": "Carácter"}, {"code": 37, "value": "%", "description": "Printable character", "type": "Carácter"}, {"code": 38, "value": "&", "description": "Printable character", "type": "Carácter"}, {"code": 39, "value": "'", "description": "Printable character", "type": "Carácter"}, {"code": 40, "value": "(", "description": "Printable character", "type": "Carácter"}, {"code": 41, "value": ")", "description": "Printable character", "type": "Carácter"}, {"code": 42, "value": "*", "description": "Printable character", "type": "Carácter"}, {"code": 43, "value": "+", "description": "Printable character", "type": "Carácter"}, {"code": 44, "value": ",", "description": "Printable character", "type": "Carácter"}, {"code": 45, "value": "-", "description": "Printable character", "type": "Carácter"}, {"code": 46, "value": ".", "description": "Printable character", "type": "Carácter"}, {"code": 47, "value": "/", "description": "Printable character", "type": "Carácter"}, {"code": 48, "value": "0", "description": "Printable character", "type": "Carácter"}, {"code": 49, "value": "1", "description": "Printable character", "type": "Carácter"}, {"code": 50, "value": "2", "description": "Printable character", "type": "Carácter"}, {"code": 51, "value": "3", "description": "Printable character", "type": "Carácter"}, {"code": 52, "value": "4", "description": "Printable character", "type": "Carácter"}, {"code": 53, "value": "5", "description": "Printable character", "type": "Carácter"}, {"code": 54, "value": "6", "description": "Printable character", "type": "Carácter"}, {"code": 55, "value": "7", "description": "Printable character", "type": "Carácter"}, {"code": 56, "value": "8", "description": "Printable character", "type": "Carácter"}, {"code": 57, "value": "9", "description": "Printable character", "type": "Carácter"}, {"code": 58, "value": ":", "description": "Printable character", "type": "Carácter"}, {"code": 59, "value": ";", "description": "Printable character", "type": "Carácter"}, {"code": 60, "value": "<", "description": "Printable character", "type": "Carácter"}, {"code": 61, "value": "=", "description": "Printable character", "type": "Carácter"}, {"code": 62, "value": ">", "description": "Printable character", "type": "Carácter"}, {"code": 63, "value": "?", "description": "Printable character", "type": "Carácter"}, {"code": 64, "value": "@", "description": "Printable character", "type": "Carácter"}, {"code": 65, "value": "A", "description": "Printable character", "type": "Carácter"}, {"code": 66, "value": "B", "description": "Printable character", "type": "Carácter"}, {"code": 67, "value": "C", "description": "Printable character", "type": "Carácter"}, {"code": 68, "value": "D", "description": "Printable character", "type": "Carácter"}, {"code": 69, "value": "E", "description": "Printable character", "type": "Carácter"}, {"code": 70, "value": "F", "description": "Printable character", "type": "Carácter"}, {"code": 71, "value": "G", "description": "Printable character", "type": "Carácter"}, {"code": 72, "value": "H", "description": "Printable character", "type": "Carácter"}, {"code": 73, "value": "I", "description": "Printable character", "type": "Carácter"}, {"code": 74, "value": "J", "description": "Printable character", "type": "Carácter"}, {"code": 75, "value": "K", "description": "Printable character", "type": "Carácter"}, {"code": 76, "value": "L", "description": "Printable character", "type": "Carácter"}, {"code": 77, "value": "M", "description": "Printable character", "type": "Carácter"}, {"code": 78, "value": "N", "description": "Printable character", "type": "Carácter"}, {"code": 79, "value": "O", "description": "Printable character", "type": "Carácter"}, {"code": 80, "value": "P", "description": "Printable character", "type": "Carácter"}, {"code": 81, "value": "Q", "description": "Printable character", "type": "Carácter"}, {"code": 82, "value": "R", "description": "Printable character", "type": "Carácter"}, {"code": 83, "value": "S", "description": "Printable character", "type": "Carácter"}, {"code": 84, "value": "T", "description": "Printable character", "type": "Carácter"}, {"code": 85, "value": "U", "description": "Printable character", "type": "Carácter"}, {"code": 86, "value": "V", "description": "Printable character", "type": "Carácter"}, {"code": 87, "value": "W", "description": "Printable character", "type": "Carácter"}, {"code": 88, "value": "X", "description": "Printable character", "type": "Carácter"}, {"code": 89, "value": "Y", "description": "Printable character", "type": "Carácter"}, {"code": 90, "value": "Z", "description": "Printable character", "type": "Carácter"}, {"code": 91, "value": "[", "description": "Printable character", "type": "Carácter"}, {"code": 92, "value": "\\", "description": "Printable character", "type": "Carácter"}, {"code": 93, "value": "]", "description": "Printable character", "type": "Carácter"}, {"code": 94, "value": "^", "description": "Printable character", "type": "Carácter"}, {"code": 95, "value": "_", "description": "Printable character", "type": "Carácter"}, {"code": 96, "value": "`", "description": "Printable character", "type": "Carácter"}, {"code": 97, "value": "a", "description": "Printable character", "type": "Carácter"}, {"code": 98, "value": "b", "description": "Printable character", "type": "Carácter"}, {"code": 99, "value": "c", "description": "Printable character", "type": "Carácter"}, {"code": 100, "value": "d", "description": "Printable character", "type": "Carácter"}, {"code": 101, "value": "e", "description": "Printable character", "type": "Carácter"}, {"code": 102, "value": "f", "description": "Printable character", "type": "Carácter"}, {"code": 103, "value": "g", "description": "Printable character", "type": "Carácter"}, {"code": 104, "value": "h", "description": "Printable character", "type": "Carácter"}, {"code": 105, "value": "i", "description": "Printable character", "type": "Carácter"}, {"code": 106, "value": "j", "description": "Printable character", "type": "Carácter"}, {"code": 107, "value": "k", "description": "Printable character", "type": "Carácter"}, {"code": 108, "value": "l", "description": "Printable character", "type": "Carácter"}, {"code": 109, "value": "m", "description": "Printable character", "type": "Carácter"}, {"code": 110, "value": "n", "description": "Printable character", "type": "Carácter"}, {"code": 111, "value": "o", "description": "Printable character", "type": "Carácter"}, {"code": 112, "value": "p", "description": "Printable character", "type": "Carácter"}, {"code": 113, "value": "q", "description": "Printable character", "type": "Carácter"}, {"code": 114, "value": "r", "description": "Printable character", "type": "Carácter"}, {"code": 115, "value": "s", "description": "Printable character", "type": "Carácter"}, {"code": 116, "value": "t", "description": "Printable character", "type": "Carácter"}, {"code": 117, "value": "u", "description": "Printable character", "type": "Carácter"}, {"code": 118, "value": "v", "description": "Printable character", "type": "Carácter"}, {"code": 119, "value": "w", "description": "Printable character", "type": "Carácter"}, {"code": 120, "value": "x", "description": "Printable character", "type": "Carácter"}, {"code": 121, "value": "y", "description": "Printable character", "type": "Carácter"}, {"code": 122, "value": "z", "description": "Printable character", "type": "Carácter"}, {"code": 123, "value": "{", "description": "Printable character", "type": "Carácter"}, {"code": 124, "value": "|", "description": "Printable character", "type": "Carácter"}, {"code": 125, "value": "}", "description": "Printable character", "type": "Carácter"}, {"code": 126, "value": "~", "description": "Printable character", "type": "Carácter"}, {"code": 127, "value": "DEL", "description": "Eliminar", "type": "Control"}, {"code": 128, "value": "Ç", "description": "Extended character", "type": "Extendido"}, {"code": 129, "value": "ü", "description": "Extended character", "type": "Extendido"}, {"code": 130, "value": "é", "description": "Extended character", "type": "Extendido"}, {"code": 131, "value": "â", "description": "Extended character", "type": "Extendido"}, {"code": 132, "value": "ä", "description": "Extended character", "type": "Extendido"}, {"code": 133, "value": "à", "description": "Extended character", "type": "Extendido"}, {"code": 134, "value": "å", "description": "Extended character", "type": "Extendido"}, {"code": 135, "value": "ç", "description": "Extended character", "type": "Extendido"}, {"code": 136, "value": "ê", "description": "Extended character", "type": "Extendido"}, {"code": 137, "value": "ë", "description": "Extended character", "type": "Extendido"}, {"code": 138, "value": "è", "description": "Extended character", "type": "Extendido"}, {"code": 139, "value": "ï", "description": "Extended character", "type": "Extendido"}, {"code": 140, "value": "î", "description": "Extended character", "type": "Extendido"}, {"code": 141, "value": "ì", "description": "Extended character", "type": "Extendido"}, {"code": 142, "value": "Ä", "description": "Extended character", "type": "Extendido"}, {"code": 143, "value": "Å", "description": "Extended character", "type": "Extendido"}, {"code": 144, "value": "É", "description": "Extended character", "type": "Extendido"}, {"code": 145, "value": "æ", "description": "Extended character", "type": "Extendido"}, {"code": 146, "value": "Æ", "description": "Extended character", "type": "Extendido"}, {"code": 147, "value": "ô", "description": "Extended character", "type": "Extendido"}, {"code": 148, "value": "ö", "description": "Extended character", "type": "Extendido"}, {"code": 149, "value": "ò", "description": "Extended character", "type": "Extendido"}, {"code": 150, "value": "û", "description": "Extended character", "type": "Extendido"}, {"code": 151, "value": "ù", "description": "Extended character", "type": "Extendido"}, {"code": 152, "value": "ÿ", "description": "Extended character", "type": "Extendido"}, {"code": 153, "value": "Ö", "description": "Extended character", "type": "Extendido"}, {"code": 154, "value": "Ü", "description": "Extended character", "type": "Extendido"}, {"code": 155, "value": "ø", "description": "Extended character", "type": "Extendido"}, {"code": 156, "value": "£", "description": "Extended character", "type": "Extendido"}, {"code": 157, "value": "Ø", "description": "Extended character", "type": "Extendido"}, {"code": 158, "value": "×", "description": "Extended character", "type": "Extendido"}, {"code": 159, "value": "ƒ", "description": "Extended character", "type": "Extendido"}, {"code": 160, "value": "á", "description": "Extended character", "type": "Extendido"}, {"code": 161, "value": "í", "description": "Extended character", "type": "Extendido"}, {"code": 162, "value": "ó", "description": "Extended character", "type": "Extendido"}, {"code": 163, "value": "ú", "description": "Extended character", "type": "Extendido"}, {"code": 164, "value": "ñ", "description": "Extended character", "type": "Extendido"}, {"code": 165, "value": "Ñ", "description": "Extended character", "type": "Extendido"}, {"code": 166, "value": "ª", "description": "Extended character", "type": "Extendido"}, {"code": 167, "value": "º", "description": "Extended character", "type": "Extendido"}, {"code": 168, "value": "¿", "description": "Extended character", "type": "Extendido"}, {"code": 169, "value": "®", "description": "Extended character", "type": "Extendido"}, {"code": 170, "value": "¬", "description": "Extended character", "type": "Extendido"}, {"code": 171, "value": "½", "description": "Extended character", "type": "Extendido"}, {"code": 172, "value": "¼", "description": "Extended character", "type": "Extendido"}, {"code": 173, "value": "¡", "description": "Extended character", "type": "Extendido"}, {"code": 174, "value": "«", "description": "Extended character", "type": "Extendido"}, {"code": 175, "value": "»", "description": "Extended character", "type": "Extendido"}, {"code": 176, "value": "░", "description": "Extended character", "type": "Extendido"}, {"code": 177, "value": "▒", "description": "Extended character", "type": "Extendido"}, {"code": 178, "value": "▓", "description": "Extended character", "type": "Extendido"}, {"code": 179, "value": "│", "description": "Extended character", "type": "Extendido"}, {"code": 180, "value": "┤", "description": "Extended character", "type": "Extendido"}, {"code": 181, "value": "Á", "description": "Extended character", "type": "Extendido"}, {"code": 182, "value": "Â", "description": "Extended character", "type": "Extendido"}, {"code": 183, "value": "À", "description": "Extended character", "type": "Extendido"}, {"code": 184, "value": "©", "description": "Extended character", "type": "Extendido"}, {"code": 185, "value": "╣", "description": "Extended character", "type": "Extendido"}, {"code": 186, "value": "║", "description": "Extended character", "type": "Extendido"}, {"code": 187, "value": "╗", "description": "Extended character", "type": "Extendido"}, {"code": 188, "value": "╝", "description": "Extended character", "type": "Extendido"}, {"code": 189, "value": "¢", "description": "Extended character", "type": "Extendido"}, {"code": 190, "value": "¥", "description": "Extended character", "type": "Extendido"}, {"code": 191, "value": "┐", "description": "Extended character", "type": "Extendido"}, {"code": 192, "value": "└", "description": "Extended character", "type": "Extendido"}, {"code": 193, "value": "┴", "description": "Extended character", "type": "Extendido"}, {"code": 194, "value": "┬", "description": "Extended character", "type": "Extendido"}, {"code": 195, "value": "├", "description": "Extended character", "type": "Extendido"}, {"code": 196, "value": "─", "description": "Extended character", "type": "Extendido"}, {"code": 197, "value": "┼", "description": "Extended character", "type": "Extendido"}, {"code": 198, "value": "ã", "description": "Extended character", "type": "Extendido"}, {"code": 199, "value": "Ã", "description": "Extended character", "type": "Extendido"}, {"code": 200, "value": "╚", "description": "Extended character", "type": "Extendido"}, {"code": 201, "value": "╔", "description": "Extended character", "type": "Extendido"}, {"code": 202, "value": "╩", "description": "Extended character", "type": "Extendido"}, {"code": 203, "value": "╦", "description": "Extended character", "type": "Extendido"}, {"code": 204, "value": "╠", "description": "Extended character", "type": "Extendido"}, {"code": 205, "value": "═", "description": "Extended character", "type": "Extendido"}, {"code": 206, "value": "╬", "description": "Extended character", "type": "Extendido"}, {"code": 207, "value": "¤", "description": "Extended character", "type": "Extendido"}, {"code": 208, "value": "ð", "description": "Extended character", "type": "Extendido"}, {"code": 209, "value": "Ð", "description": "Extended character", "type": "Extendido"}, {"code": 210, "value": "Ê", "description": "Extended character", "type": "Extendido"}, {"code": 211, "value": "Ë", "description": "Extended character", "type": "Extendido"}, {"code": 212, "value": "È", "description": "Extended character", "type": "Extendido"}, {"code": 213, "value": "ı", "description": "Extended character", "type": "Extendido"}, {"code": 214, "value": "Í", "description": "Extended character", "type": "Extendido"}, {"code": 215, "value": "Î", "description": "Extended character", "type": "Extendido"}, {"code": 216, "value": "Ï", "description": "Extended character", "type": "Extendido"}, {"code": 217, "value": "┘", "description": "Extended character", "type": "Extendido"}, {"code": 218, "value": "┌", "description": "Extended character", "type": "Extendido"}, {"code": 219, "value": "█", "description": "Extended character", "type": "Extendido"}, {"code": 220, "value": "▄", "description": "Extended character", "type": "Extendido"}, {"code": 221, "value": "¦", "description": "Extended character", "type": "Extendido"}, {"code": 222, "value": "Ì", "description": "Extended character", "type": "Extendido"}, {"code": 223, "value": "▀", "description": "Extended character", "type": "Extendido"}, {"code": 224, "value": "Ó", "description": "Extended character", "type": "Extendido"}, {"code": 225, "value": "ß", "description": "Extended character", "type": "Extendido"}, {"code": 226, "value": "Ô", "description": "Extended character", "type": "Extendido"}, {"code": 227, "value": "Ò", "description": "Extended character", "type": "Extendido"}, {"code": 228, "value": "õ", "description": "Extended character", "type": "Extendido"}, {"code": 229, "value": "Õ", "description": "Extended character", "type": "Extendido"}, {"code": 230, "value": "µ", "description": "Extended character", "type": "Extendido"}, {"code": 231, "value": "þ", "description": "Extended character", "type": "Extendido"}, {"code": 232, "value": "Þ", "description": "Extended character", "type": "Extendido"}, {"code": 233, "value": "Ú", "description": "Extended character", "type": "Extendido"}, {"code": 234, "value": "Û", "description": "Extended character", "type": "Extendido"}, {"code": 235, "value": "Ù", "description": "Extended character", "type": "Extendido"}, {"code": 236, "value": "ý", "description": "Extended character", "type": "Extendido"}, {"code": 237, "value": "Ý", "description": "Extended character", "type": "Extendido"}, {"code": 238, "value": "¯", "description": "Extended character", "type": "Extendido"}, {"code": 239, "value": "´", "description": "Extended character", "type": "Extendido"}, {"code": 240, "value": "≡", "description": "Extended character", "type": "Extendido"}, {"code": 241, "value": "±", "description": "Extended character", "type": "Extendido"}, {"code": 242, "value": "‗", "description": "Extended character", "type": "Extendido"}, {"code": 243, "value": "¾", "description": "Extended character", "type": "Extendido"}, {"code": 244, "value": "¶", "description": "Extended character", "type": "Extendido"}, {"code": 245, "value": "§", "description": "Extended character", "type": "Extendido"}, {"code": 246, "value": "÷", "description": "Extended character", "type": "Extendido"}, {"code": 247, "value": "¸", "description": "Extended character", "type": "Extendido"}, {"code": 248, "value": "°", "description": "Extended character", "type": "Extendido"}, {"code": 249, "value": "¨", "description": "Extended character", "type": "Extendido"}, {"code": 250, "value": "·", "description": "Extended character", "type": "Extendido"}, {"code": 251, "value": "¹", "description": "Extended character", "type": "Extendido"}, {"code": 252, "value": "³", "description": "Extended character", "type": "Extendido"}, {"code": 253, "value": "²", "description": "Extended character", "type": "Extendido"}, {"code": 254, "value": "■", "description": "Extended character", "type": "Extendido"}, {"code": 255, "value": "NBSP", "description": "Space without separation", "type": "Extendido"}];
+			
+			const grid=document.getElementById('asciiGrid'),search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty'),toast=document.getElementById('toast');
+			
+			function showToast(message)
+			{
+				toast.textContent=message;toast.classList.add('show');
+				clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1400)
+			}
+			
+			async function copyText(text)
+			{
+				try{
+					await navigator.clipboard.writeText(text);
+					showToast('Copy that!')
+				}
+				catch{
+					const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();showToast('¡Copiado!')
+				}
+			}
+			
+			function render()
+			{
+				const term=search.value.trim().toLocaleLowerCase('es');
+				
+				const filtered=asciiData.filter(item=>`${item.code} ${item.value} ${item.description} ${item.type}`.toLocaleLowerCase('es').includes(term));grid.replaceChildren();
+				
+				filtered.forEach(item=>{const button=document.createElement('button');button.type='button';
+				
+				button.className='ascii-card'+(item.type==='Control'?' control-card':item.type==='Extended'?' extended-card':'');
+				
+				const code=document.createElement('span');code.className='code';code.textContent=String(item.code).padStart(3,'0');
+				
+				const symbol=document.createElement('span');symbol.className='symbol';symbol.textContent=item.value;
+				
+				const details=document.createElement('span');details.className='details';
+				
+				const value=document.createElement('span');value.className='value';value.textContent=item.value;
+				
+				const desc=document.createElement('span');desc.className='description';
+				
+				desc.textContent=item.description;details.append(value,desc);
+				button.append(code,symbol,details);
+				
+				button.title=`Copy: ASCII ${item.code} = ${item.value}`;
+				button.setAttribute('aria-label',`Copy: ASCII ${item.code}, ${item.value}, ${item.description}`);
+				
+				button.addEventListener('click',()=>copyText(`ASCII ${item.code} = ${item.value}`));
+				
+				grid.appendChild(button)});count.textContent=filtered.length.toLocaleString('es');empty.style.display=filtered.length?'none':'block'
+			}
+			
+			search.addEventListener('input',render);
+			document.getElementById('copyAll').addEventListener('click',()=>{const text=asciiData.map(item=>`ASCII ${item.code} = ${item.value}${!['Printable character','Extended character'].includes(item.description)?' ('+item.description+')':''}`).join('\n');copyText(text)});
+			render();
+		</script>
+	</body>
+</html>
