@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bingo 1-90</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b587d'/%3E%3Ctext x='32' y='46' font-size='43' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+
+    <style>
+		.menu {
+            display: inline-block;
+			background: #E2ECF4;
+            color: #7E96A9;
+            padding: 5px 11px; 
+			font-weight: 580;
+            text-decoration: none;
+			border-radius: 5px;
+            border: 1px solid #B8D9EC; /* Borde celeste claro */
+            cursor: pointer;
+        }
+		
+        .menu:hover {
+			transform: translateY(-4px);
+            box-shadow: 0 12px 25px #23445b18;
+            border-color: #B8D9EC;
+        }
+		
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3fa, #f8fafc);
+            color: #18324a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================
+           TOP FIXED SECTION
+        ========================= */
+
+        .top-panel {
+            flex-shrink: 0;
+            background: #ffffff;
+            border-bottom: 1px solid #d9e5ee;
+            box-shadow: 0 5px 18px #23445b12;
+            padding: 12px 22px;
+            z-index: 10;
+        }
+
+        .top-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #2b587d;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: 2px;
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label,
+        .selected-list label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #617b8e;
+        }
+
+        .field-group input,
+        .selected-list input {
+            height: 38px;
+            border: 1px solid #cbdce8;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #23445b;
+            background: #fbfdff;
+            outline: none;
+        }
+
+        .field-group input {
+            width: 115px;
+        }
+
+        .field-group input:focus,
+        .selected-list input:focus {
+            border-color: #8fc5e5;
+            box-shadow: 0 0 0 3px #b8d9ec55;
+        }
+
+        .field-group input:disabled {
+            background: #edf1f4;
+            color: #8796a0;
+            cursor: not-allowed;
+        }
+
+        .action-button {
+            height: 38px;
+            padding: 0 20px;
+            border-radius: 7px;
+            border: 1px solid #b8d9ec;
+            background: #e2ecf4;
+            color: #426783;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-button:hover:not(:disabled) {
+            background: #d6eaf5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px #23445b18;
+        }
+
+        .action-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .play-button {
+            background: #2b587d;
+            border-color: #2b587d;
+            color: white;
+        }
+
+        .play-button:hover:not(:disabled) {
+            background: #39739f;
+            border-color: #39739f;
+        }
+
+        .refresh-button {
+            background: #f4f7fa;
+            border-color: #d4e0e8;
+            color: #60788a;
+        }
+
+        .error-message {
+            min-height: 16px;
+            text-align: center;
+            color: #c04b35;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           DRAW INFORMATION
+        ========================= */
+
+        .draw-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr);
+            align-items: center;
+            gap: 15px;
+            max-width: 1050px;
+            margin: 8px auto 0;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .selected-list input {
+            width: 100%;
+            background: #f8fbfd;
+            cursor: text;
+        }
+
+        .current-number {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .current-number label {
+            color: #617b8e;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .number-display {
+            width: 140px;
+            height: 69px;
+            display: grid;
+            place-items: center;
+            background: #f7fff0;
+            border: 4px solid #39ff14;
+            border-radius: 11px;
+            color: #326d12;
+            font-size: 43px;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 0 12px #39ff1445;
+        }
+
+        .game-status {
+            text-align: right;
+            color: #718594;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           SCROLLABLE NUMBER BOARD
+        ========================= */
+
+        .board-area {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 15px 18px 25px;
+        }
+
+        .board-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1250px;
+            margin: 0 auto 12px;
+        }
+
+        h2 {
+            margin: 0;
+            color: #2b587d;
+            font-size: 19px;
+        }
+
+        .board-caption {
+            color: #8295a3;
+            font-size: 12px;
+        }
+
+        .board-scroll {
+            width: 100%;
+            overflow-x: auto;
+            padding: 3px 2px 12px;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(13, minmax(58px, auto));
+            gap: 9px;
+            width: 100%;
+            max-width: 1250px;
+            min-width: 700px;
+            margin: 0 auto;
+        }
+
+        .number-cell {
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #68727c;
+            border-radius: 9px;
+            background: #e4e7ea;
+            color: #78828b;
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .number-cell .number {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* Outside selected range */
+
+        .number-cell.inactive {
+            border-color: #68727c;
+            background: #e4e7ea;
+            color: #78828b;
+        }
+
+        .number-cell.inactive .number {
+            font-size: 10px;
+            color: #78828b;
+        }
+
+        /* Inside range, not yet selected */
+
+        .number-cell.available {
+            border: 1px solid #c36b16;
+            background: #ffe0b3;
+            color: #bd6a12;
+        }
+
+        .number-cell.available .number {
+            font-size: 11px;
+            color: #bd6a12;
+        }
+
+        /* Already selected */
+
+        .number-cell.selected {
+            border: 2px solid #3a7d0b;
+            background: #d9ff8f;
+            color: #4d9c11;
+            box-shadow: inset 0 0 5px #8dcc3825;
+        }
+
+        .number-cell.selected .number {
+            font-size: 11px;
+            color: #4d9c11;
+            font-weight: 800;
+        }
+
+        .empty-cell {
+            background: transparent;
+            border: 1px dashed #dce6ed;
+            cursor: default;
+        }
+
+        .footer {
+            text-align: center;
+            color: #91a0aa;
+            font-size: 11px;
+            padding: 10px 0 0;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 650px) {
+            .top-panel {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .settings-row {
+                gap: 8px;
+            }
+
+            .field-group input {
+                width: 95px;
+            }
+
+            .action-button {
+                padding: 0 13px;
+            }
+
+            .draw-row {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .selected-list {
+                width: 100%;
+            }
+
+            .current-number {
+                grid-row: 1;
+            }
+
+            .game-status {
+                text-align: center;
+            }
+
+            .board-area {
+                padding: 12px 8px 20px;
+            }
+
+            .board-heading {
+                padding: 0 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIXED TOP SECTION -->
+
+    <header class="top-panel">
+		<a href="index.html" class="menu">🛠️ Tools</a>
+		<a href="colors.html" class="menu">🎨 Colors</a>
+		<a href="calendar.html" class="menu">📅 Calendar</a>
+		<a href="clock.html" class="menu">🕐 Clock</a>
+		<a href="emojis.html" class="menu">🏄 Emojis</a>
+		<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+		<p> </p>
+			
+        <div class="top-heading">
+            <div class="brand-icon">B</div>
+            <h1>BINGO</h1>
+        </div>
+
+        <div class="settings-row">
+
+            <div class="field-group">
+                <label for="startNumber">Starting Number</label>
+                <input
+                    type="number"
+                    id="startNumber"
+                    min="1"
+                    max="90"
+                    step="1"
+                    list="numberOptions"
+                    value="1"
+                >
+            </div>
+
+            <div class="field-group">
+                <label for="endNumber">Ending Number</label>
+                <input
+                    type="number"
+                    id="endNumber"
+                    min="1"
+                    max="90"
+                    step="1"
+                    list="numberOptions"
+                    value="90"
+                >
+            </div>
+
+            <datalist id="numberOptions"></datalist>
+
+            <button class="action-button play-button" id="playButton">
+                ▶ Play
+            </button>
+
+            <button class="action-button refresh-button" id="refreshButton">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="draw-row">
+
+            <div class="selected-list">
+                <label for="selectedNumbers">Selected Numbers</label>
+                <input
+                    type="text"
+                    id="selectedNumbers"
+                    placeholder="Numbers will appear here..."
+                    readonly
+                >
+            </div>
+
+            <div class="current-number">
+                <label>Selected Number</label>
+                <div class="number-display" id="currentNumber" aria-live="polite">
+                    --
+                </div>
+            </div>
+
+            <div class="game-status" id="gameStatus" aria-live="polite">
+                Ready to play!<br>
+                Select your range and press Play.
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SCROLLABLE NUMBER BOARD -->
+
+    <main class="board-area">
+
+        <div class="board-heading">
+            <h2>Number Board</h2>
+            <span class="board-caption">Numbers 1–90</span>
+        </div>
+
+        <div class="board-scroll">
+            <div class="number-grid" id="numberGrid" role="grid"></div>
+        </div>
+
+        <footer class="footer">
+            © 2026 Amara. All rights reserved.
+        </footer>
+
+    </main>
+
+
+    <script>
+
+        // =========================
+        // GAME VARIABLES
+        // =========================
+
+        const allNumbers = Array.from(
+            { length: 90 },
+            (_, index) => index + 1
+        );
+
+        let selectedNumbers = [];
+        let gameStarted = false;
+
+        // After Refresh, show all cells in grey until the
+        // user changes the range or starts a new draw.
+        let resetGrayState = false;
+
+
+        // =========================
+        // HTML ELEMENTS
+        // =========================
+
+        const startInput = document.getElementById("startNumber");
+        const endInput = document.getElementById("endNumber");
+
+        const playButton = document.getElementById("playButton");
+        const refreshButton = document.getElementById("refreshButton");
+
+        const selectedOutput = document.getElementById("selectedNumbers");
+        const currentOutput = document.getElementById("currentNumber");
+
+        const gameStatus = document.getElementById("gameStatus");
+        const errorMessage = document.getElementById("errorMessage");
+
+        const numberGrid = document.getElementById("numberGrid");
+
+
+        // =========================
+        // CREATE NUMBER OPTIONS
+        // =========================
+
+        const numberOptions = document.getElementById("numberOptions");
+
+        allNumbers.forEach(number => {
+            const option = document.createElement("option");
+            option.value = number;
+            numberOptions.appendChild(option);
+        });
+
+
+        // =========================
+        // CREATE NUMBER BOARD
+        // =========================
+
+        function createBoard() {
+
+            numberGrid.replaceChildren();
+
+            allNumbers.forEach(number => {
+
+                const cell = document.createElement("div");
+
+                cell.className = "number-cell";
+                cell.dataset.number = number;
+                cell.setAttribute("role", "gridcell");
+
+                const numberText = document.createElement("span");
+                numberText.className = "number";
+                numberText.textContent = number;
+
+                cell.appendChild(numberText);
+                numberGrid.appendChild(cell);
+
+            });
+
+            // Add one empty cell to complete 7 columns x 13 rows.
+            const emptyCell = document.createElement("div");
+            emptyCell.className = "number-cell empty-cell";
+            emptyCell.setAttribute("aria-hidden", "true");
+
+            numberGrid.appendChild(emptyCell);
+
+        }
+
+
+        // =========================
+        // VALIDATE RANGE
+        // =========================
+
+        function validateRange() {
+
+            const start = Number(startInput.value);
+            const end = Number(endInput.value);
+
+            const validStart =
+                startInput.value !== "" &&
+                Number.isInteger(start) &&
+                start >= 1 &&
+                start <= 90;
+
+            const validEnd =
+                endInput.value !== "" &&
+                Number.isInteger(end) &&
+                end >= 1 &&
+                end <= 90;
+
+            if (!validStart || !validEnd) {
+
+                errorMessage.textContent =
+                    "Enter whole numbers between 1 and 90.";
+
+                return false;
+            }
+
+            if (end <= start) {
+
+                errorMessage.textContent =
+                    "Ending Number must be greater than Starting Number.";
+
+                return false;
+            }
+
+            errorMessage.textContent = "";
+
+            return true;
+        }
+
+
+        // =========================
+        // UPDATE BOARD COLORS
+        // =========================
+
+        function updateBoard() {
+
+            const valid = validateRange();
+
+            const start = Number(startInput.value);
+            const end = Number(endInput.value);
+
+            const cells = numberGrid.querySelectorAll(
+                ".number-cell[data-number]"
+            );
+
+            cells.forEach(cell => {
+
+                const number = Number(cell.dataset.number);
+
+                cell.classList.remove(
+                    "inactive",
+                    "available",
+                    "selected"
+                );
+
+                // Invalid range or freshly reset game.
+                if (!valid || resetGrayState) {
+
+                    cell.classList.add("inactive");
+                    return;
+                }
+
+                // Numbers outside the selected range.
+                if (number < start || number > end) {
+
+                    cell.classList.add("inactive");
+                    return;
+                }
+
+                // Numbers already called.
+                if (selectedNumbers.includes(number)) {
+
+                    cell.classList.add("selected");
+                    return;
+                }
+
+                // Numbers available to be called.
+                cell.classList.add("available");
+
+            });
+
+        }
+
+
+        // =========================
+        // UPDATE SELECTED NUMBERS
+        // =========================
+
+        function updateSelectedOutput() {
+
+            selectedOutput.value = selectedNumbers.join(", ");
+
+        }
+
+
+        // =========================
+        // DRAW RANDOM NUMBER
+        // =========================
+
+        function playGame() {
+
+            if (gameStarted) {
+                drawNumber();
+                return;
+            }
+
+            if (!validateRange()) {
+                return;
+            }
+
+            // Lock the range when the game starts.
+            gameStarted = true;
+
+            startInput.disabled = true;
+            endInput.disabled = true;
+
+            resetGrayState = false;
+
+            updateBoard();
+
+            drawNumber();
+
+        }
+
+
+        function drawNumber() {
+
+            const start = Number(startInput.value);
+            const end = Number(endInput.value);
+
+            // Get all remaining numbers inside the range.
+            const availableNumbers = allNumbers.filter(number => {
+
+                return (
+                    number >= start &&
+                    number <= end &&
+                    !selectedNumbers.includes(number)
+                );
+
+            });
+
+            // Check if all numbers have been called.
+            if (availableNumbers.length === 0) {
+
+                gameStatus.textContent =
+                    "All numbers in this range have been called!";
+
+                playButton.disabled = true;
+
+                return;
+            }
+
+            // Select a random number without repetition.
+            const randomIndex = Math.floor(
+                Math.random() * availableNumbers.length
+            );
+
+            const drawnNumber = availableNumbers[randomIndex];
+
+            selectedNumbers.push(drawnNumber);
+
+            // Update selected numbers field.
+            updateSelectedOutput();
+
+            // Display current number.
+            currentOutput.textContent = drawnNumber;
+
+            // Update board colors.
+            updateBoard();
+
+            // Update game status.
+            gameStatus.textContent =
+                "Numbers called: " + selectedNumbers.length +
+                " / " + (end - start + 1);
+
+            // Disable Play when all numbers have been called.
+            if (selectedNumbers.length === (end - start + 1)) {
+
+                playButton.disabled = true;
+
+                gameStatus.textContent =
+                    "Game completed! All numbers have been called.";
+
+            }
+
+        }
+
+
+        // =========================
+        // REFRESH / RESET GAME
+        // =========================
+
+        function refreshGame() {
+
+            const confirmation = window.confirm(
+                "Are you sure you want to start a new game?\n\n" +
+                "All selected numbers will be cleared."
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            // Clear selected numbers.
+            selectedNumbers = [];
+
+            selectedOutput.value = "";
+            currentOutput.textContent = "--";
+
+            // Unlock range fields.
+            gameStarted = false;
+
+            startInput.disabled = false;
+            endInput.disabled = false;
+
+            // Reset all numbers to grey as requested.
+            resetGrayState = true;
+
+            // Enable Play again.
+            playButton.disabled = false;
+
+            errorMessage.textContent = "";
+
+            gameStatus.textContent =
+                "Game reset! Adjust the range or press Play.";
+
+            updateBoard();
+
+        }
+
+
+        // =========================
+        // RANGE INPUT EVENTS
+        // =========================
+
+        function rangeChanged() {
+
+            if (gameStarted) {
+                return;
+            }
+
+            // A range edit removes the all-grey reset state.
+            resetGrayState = false;
+
+            updateBoard();
+
+        }
+
+        startInput.addEventListener("input", rangeChanged);
+        endInput.addEventListener("input", rangeChanged);
+
+        startInput.addEventListener("change", rangeChanged);
+        endInput.addEventListener("change", rangeChanged);
+
+
+        // =========================
+        // BUTTON EVENTS
+        // =========================
+
+        playButton.addEventListener("click", playGame);
+
+        refreshButton.addEventListener("click", refreshGame);
+
+
+        // =========================
+        // INITIALIZE PAGE
+        // =========================
+
+        createBoard();
+        updateBoard();
+
+    </script>
+
+</body>
+</html>
