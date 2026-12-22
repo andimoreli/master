@@ -26,6 +26,16 @@
             box-shadow: 0 12px 25px #23445b18;
             border-color: #B8D9EC;
         }
+
+		.menu-div {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 15px;
+			width: 100%;
+			margin: 0 auto;
+		}
 		
         * {
             box-sizing: border-box;
@@ -60,25 +70,25 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: #2b587d;
             color: white;
             display: grid;
             place-items: center;
-            font-size: 25px;
+            font-size: 22px;
             font-weight: bold;
         }
 
         h1 {
             margin: 0;
-            font-size: 26px;
+            font-size: 24px;
             letter-spacing: 2px;
         }
 
@@ -87,7 +97,7 @@
             align-items: end;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
 
         .field-group {
@@ -98,7 +108,7 @@
 
         .field-group label,
         .selected-list label {
-            font-size: 12px;
+            font-size: 10px;
             font-weight: 700;
             color: #617b8e;
         }
@@ -110,14 +120,14 @@
             border-radius: 7px;
             padding: 6px 10px;
             font-family: inherit;
-            font-size: 15px;
+            font-size: 12px;
             color: #23445b;
             background: #fbfdff;
             outline: none;
         }
 
         .field-group input {
-            width: 115px;
+            width: 90px;
         }
 
         .field-group input:focus,
@@ -140,7 +150,7 @@
             background: #e2ecf4;
             color: #426783;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -174,7 +184,7 @@
         }
 
         .error-message {
-            min-height: 16px;
+            min-height: 12px;
             text-align: center;
             color: #c04b35;
             font-size: 12px;
@@ -368,7 +378,7 @@
 
         @media (max-width: 650px) {
             .top-panel {
-                padding: 10px;
+                padding: 8px;
             }
 
             h1 {
@@ -376,7 +386,7 @@
             }
 
             .settings-row {
-                gap: 8px;
+                gap: 7px;
             }
 
             .field-group input {
@@ -384,12 +394,12 @@
             }
 
             .action-button {
-                padding: 0 13px;
+                padding: 0 11px;
             }
 
             .draw-row {
                 grid-template-columns: 1fr;
-                gap: 9px;
+                gap: 7px;
             }
 
             .selected-list {
@@ -416,27 +426,24 @@
 </head>
 
 <body>
-
     <!-- FIXED TOP SECTION -->
-
     <header class="top-panel">
-		<a href="index.html" class="menu">🛠️ Tools</a>
-		<a href="colors.html" class="menu">🎨 Colors</a>
-		<a href="calendar.html" class="menu">📅 Calendar</a>
-		<a href="clock.html" class="menu">🕐 Clock</a>
-		<a href="emojis.html" class="menu">🏄 Emojis</a>
-		<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+		<div class="menu-div">
+			<a href="index.html" class="menu">🛠️ Tools</a>
+			<a href="colors.html" class="menu">🎨 Colors</a>
+			<a href="calendar.html" class="menu">📅 Calendar</a>
+			<a href="clock.html" class="menu">🕐 Clock</a>
+			<a href="emojis.html" class="menu">🏄 Emojis</a>
+			<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+		</div>
 		<p> </p>
 			
-        <div class="top-heading">
+        <div class="top-heading"></div>
+		<div class="settings-row"> 
             <div class="brand-icon">B</div>
             <h1>BINGO</h1>
-        </div>
-
-        <div class="settings-row">
-
             <div class="field-group">
-                <label for="startNumber">Starting Number</label>
+                <label for="startNumber">Starting #</label>
                 <input
                     type="number"
                     id="startNumber"
@@ -447,9 +454,8 @@
                     value="1"
                 >
             </div>
-
             <div class="field-group">
-                <label for="endNumber">Ending Number</label>
+                <label for="endNumber">Ending #</label>
                 <input
                     type="number"
                     id="endNumber"
@@ -460,69 +466,50 @@
                     value="90"
                 >
             </div>
-
             <datalist id="numberOptions"></datalist>
-
             <button class="action-button play-button" id="playButton">
                 ▶ Play
             </button>
-
             <button class="action-button refresh-button" id="refreshButton">
                 ↻ Refresh
             </button>
-
-        </div>
-
-        <div class="error-message" id="errorMessage"></div>
-
-        <div class="draw-row">
-
-            <div class="selected-list">
-                <label for="selectedNumbers">Selected Numbers</label>
-                <input
-                    type="text"
-                    id="selectedNumbers"
-                    placeholder="Numbers will appear here..."
-                    readonly
-                >
-            </div>
-
-            <div class="current-number">
-                <label>Selected Number</label>
-                <div class="number-display" id="currentNumber" aria-live="polite">
-                    --
-                </div>
-            </div>
-
-            <div class="game-status" id="gameStatus" aria-live="polite">
+			<div class="game-status" id="gameStatus" aria-live="polite">
                 Ready to play!<br>
                 Select your range and press Play.
             </div>
-
-        </div>
-
+        </div>        
+		<div class="error-message" id="errorMessage"></div>
+		<div class="selected-list">
+			<label for="selectedNumbers">Selected Numbers</label>
+			<input
+				type="text"
+				id="selectedNumbers"
+				placeholder="Numbers will appear here..."
+				readonly
+			>
+		</div>
+		</br>
+		<div class="current-number">
+			<label>Selected Number</label>
+			<div class="number-display" id="currentNumber" aria-live="polite">
+				--
+			</div>
+		</div>
     </header>
 
-
     <!-- SCROLLABLE NUMBER BOARD -->
-
     <main class="board-area">
-
         <div class="board-heading">
             <h2>Number Board</h2>
             <span class="board-caption">Numbers 1–90</span>
         </div>
-
         <div class="board-scroll">
             <div class="number-grid" id="numberGrid" role="grid"></div>
         </div>
-
         <footer class="footer">
             © 2026 Amara. All rights reserved.
         </footer>
-
     </main>
-
 
     <script>
 

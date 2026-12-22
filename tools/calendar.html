@@ -31,13 +31,21 @@
 			border-radius: 5px;
             border: 1px solid #B8D9EC; /* Borde celeste claro */
             cursor: pointer;
-        }
-		
+        }		
         .menu:hover {
 			transform: translateY(-4px);
             box-shadow: 0 12px 25px #23445b18;
             border-color: #B8D9EC;
-        }		
+        }
+		.menu-div {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 15px;
+			width: 100%;
+			margin: 0 auto;
+		}		
         .wrap {
             width: min(1000px, 96%);
             background: #fff;
@@ -182,12 +190,14 @@
 </head>
 <body>
     <main class="wrap">
-		<a href="index.html" class="menu">🛠️ Tools</a>
-		<a href="colors.html" class="menu">🎨 Colors</a>
-		<a href="clock.html" class="menu">🕐 Clock</a>	
-		<a href="emojis.html" class="menu">🏄 Emojis</a>
-		<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+	    <div class="menu-div">
+			<a href="index.html" class="menu">🛠️ Tools</a>
+			<a href="colors.html" class="menu">🎨 Colors</a>
+			<a href="clock.html" class="menu">🕐 Clock</a>	
+			<a href="emojis.html" class="menu">🏄 Emojis</a>
+			<a href="ascii.html" class="menu">🔷 ASCII Code</a>
 			<a href="bingo.html" class="menu">🟠 Bingo!!</a>
+		</div>
         <div class="filters">
             <label>
                 Month
