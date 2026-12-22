@@ -5,87 +5,364 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Emojis</title>
 	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%98%80%3C/text%3E%3C/svg%3E">
-	<style>
-	    .menu {
-            display: inline-block;
+	<style>		
+		* {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+		}
+
+		body {
+			height: 100vh;
+			height: 100dvh;
+			overflow: hidden;
+
+			display: flex;
+			flex-direction: column;
+
+			font-family: "Segoe UI", Arial, sans-serif;
+			background: linear-gradient(135deg, #eaf3fa, #f8fafc);
+			color: #18324a;
+		}
+
+		/* =========================
+		   TOP FIXED PANEL
+		========================= */
+
+		.top-panel {
+			flex: 0 0 auto;
+			width: 100%;
+			background: #ffffff;
+			border-bottom: 1px solid #d9e5ee;
+			box-shadow: 0 5px 18px #23445b12;
+			padding: 12px 20px;
+			z-index: 10;
+		}
+
+		.top-panel-inner {
+			width: min(1100px, 96%);
+			margin: 0 auto;
+		}
+
+		.menu-div {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 15px;
+			width: 100%;
+			margin: 0 auto 14px;
+		}
+
+		.menu {
+			display: inline-block;
 			background: #E2ECF4;
-            color: #7E96A9;
-            padding: 5px 11px; 
+			color: #7E96A9;
+			padding: 5px 11px;
 			font-weight: 580;
-            text-decoration: none;
+			text-decoration: none;
 			border-radius: 5px;
-            border: 1px solid #B8D9EC; /* Borde celeste claro */
-            cursor: pointer;
-        }
-		
-        .menu:hover {
-			transform: translateY(-4px);
-            box-shadow: 0 12px 25px #23445b18;
-            border-color: #B8D9EC;
-        }
-		
-		*{box-sizing:border-box}
-		
-		body{margin:0;min-height:100vh;padding:35px 15px;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#eaf3fa,#f8fafc);color:#18324a}
-		.container{width:min(1100px,96%);margin:auto;padding:38px;background:#fff;border:1px solid #d9e5ee;border-radius:24px;box-shadow:0 18px 50px #23445b1c}
-		
-		.brand{display:flex;align-items:center;gap:16px;margin-bottom:25px}
-		.brandIcon{width:66px;height:66px;border-radius:18px;background:#2b587d;color:white;display:grid;place-items:center;font-size:35px;box-shadow:0 8px 18px #2b587d35;flex:0 0 auto}
-		
-		h1{margin:0;font-size:34px} 
-		
-		.subtitle{margin:5px 0 0;color:#6c8292}
-		
-		.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 18px}
-		
-		input{flex:1 1 260px;min-width:0;padding:12px 15px;border:1px solid #cbdce8;border-radius:9px;font-size:15px;outline:none}
-		
-		input:focus{border-color:#8fc5e5;box-shadow:0 0 0 3px #b8d9ec55}
-		
-		.action{background:#e2ecf4;color:#426783;padding:11px 15px;font-weight:600;border-radius:8px;border:1px solid #b8d9ec;cursor:pointer;transition:.2s}
-		
-		.action:hover{background:#d6eaf5;transform:translateY(-2px)}
-		
-		.info{color:#718594;font-size:14px;margin:8px 0 18px}
-		.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px}
-		.emoji{min-height:68px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f8fbfd);border:1px solid #dce6ed;border-radius:12px;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:32px;cursor:pointer;transition:.18s}
-		.emoji:hover{background:#eef8fd;border-color:#a9d4eb;transform:translateY(-3px);box-shadow:0 8px 16px #23445b14}
-		
-		.empty{display:none;padding:25px;text-align:center;color:#718594}
-		.footer{text-align:center;padding:20px 0 0;margin-top:28px;color:#8a9aa5;font-size:13px}
-		.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#23445b;color:white;padding:11px 18px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #23445b35}
-		
-		.toast.show{opacity:1}
-		
-		@media(max-width:600px){body{padding:15px 8px}.container{padding:22px 16px}.brandIcon{width:54px;height:54px;font-size:28px}h1{font-size:27px}.emoji-grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px}.emoji{min-height:58px;font-size:28px}}
+			border: 1px solid #B8D9EC;
+			cursor: pointer;
+			transition: 0.2s;
+		}
+
+		.menu:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 12px 25px #23445b18;
+			border-color: #B8D9EC;
+		}
+
+		.top-heading {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 16px;
+			margin: 10px 0 15px;
+		}
+
+		.brandIcon {
+			width: 66px;
+			height: 66px;
+			border-radius: 18px;
+			background: #2b587d;
+			color: white;
+			display: grid;
+			place-items: center;
+			font-size: 35px;
+			box-shadow: 0 8px 18px #2b587d35;
+			flex: 0 0 auto;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: 34px;
+		}
+
+		.subtitle {
+			margin: 5px 0 0;
+			color: #6c8292;
+		}
+
+		.toolbar {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin: 15px 0 10px;
+		}
+
+		input {
+			flex: 1 1 260px;
+			min-width: 0;
+			padding: 12px 15px;
+			border: 1px solid #cbdce8;
+			border-radius: 9px;
+			font-size: 15px;
+			outline: none;
+		}
+
+		input:focus {
+			border-color: #8fc5e5;
+			box-shadow: 0 0 0 3px #b8d9ec55;
+		}
+
+		.action {
+			background: #e2ecf4;
+			color: #426783;
+			padding: 11px 15px;
+			font-weight: 600;
+			border-radius: 8px;
+			border: 1px solid #b8d9ec;
+			cursor: pointer;
+			transition: 0.2s;
+		}
+
+		.action:hover {
+			background: #d6eaf5;
+			transform: translateY(-2px);
+		}
+
+		.info {
+			color: #718594;
+			font-size: 14px;
+			margin: 8px 0 0;
+			text-align: center;
+		}
+
+		/* =========================
+		   SCROLLABLE EMOJI PANEL
+		========================= */
+
+		.board-area {
+			flex: 1 1 auto;
+			min-height: 0;
+			width: 100%;
+
+			overflow-y: auto;
+			overflow-x: hidden;
+
+			padding: 18px 12px 25px;
+		}
+
+		.container {
+			width: min(1100px, 96%);
+			margin: 0 auto;
+			padding: 25px;
+
+			background: #fff;
+			border: 1px solid #d9e5ee;
+			border-radius: 20px;
+
+			box-shadow: 0 18px 50px #23445b1c;
+		}
+
+		.emoji-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+			gap: 10px;
+		}
+
+		.emoji {
+			min-height: 68px;
+			display: grid;
+			place-items: center;
+
+			background: linear-gradient(180deg, #fff, #f8fbfd);
+			border: 1px solid #dce6ed;
+			border-radius: 12px;
+
+			font-family: "Segoe UI Emoji", "Apple Color Emoji",
+						 "Noto Color Emoji", sans-serif;
+
+			font-size: 32px;
+			cursor: pointer;
+			transition: 0.18s;
+		}
+
+		.emoji:hover {
+			background: #eef8fd;
+			border-color: #a9d4eb;
+			transform: translateY(-3px);
+			box-shadow: 0 8px 16px #23445b14;
+		}
+
+		.empty {
+			display: none;
+			padding: 25px;
+			text-align: center;
+			color: #718594;
+		}
+
+		.footer {
+			text-align: center;
+			padding: 20px 0 0;
+			margin-top: 28px;
+			color: #8a9aa5;
+			font-size: 13px;
+		}
+
+		/* =========================
+		   COPY MESSAGE
+		========================= */
+
+		.toast {
+			position: fixed;
+			bottom: 22px;
+			left: 50%;
+			transform: translateX(-50%);
+
+			background: #23445b;
+			color: white;
+			padding: 11px 18px;
+			border-radius: 9px;
+
+			opacity: 0;
+			pointer-events: none;
+			transition: 0.2s;
+
+			box-shadow: 0 8px 25px #23445b35;
+			z-index: 100;
+		}
+
+		.toast.show {
+			opacity: 1;
+		}
+
+		/* =========================
+		   RESPONSIVE
+		========================= */
+
+		@media (max-width: 600px) {
+
+			.top-panel {
+				padding: 10px;
+			}
+
+			.menu-div {
+				gap: 7px;
+			}
+
+			.menu {
+				padding: 5px 8px;
+				font-size: 12px;
+			}
+
+			.top-heading {
+				margin: 8px 0;
+			}
+
+			.brandIcon {
+				width: 54px;
+				height: 54px;
+				font-size: 28px;
+			}
+
+			h1 {
+				font-size: 27px;
+			}
+
+			.container {
+				padding: 15px;
+			}
+
+			.emoji-grid {
+				grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+				gap: 7px;
+			}
+
+			.emoji {
+				min-height: 58px;
+				font-size: 28px;
+			}
+		}	
 		</style>
 	</head>
 	<body>
-		<main class="container">
-			<a href="index.html" class="menu">🛠️ Tools</a>
-			<a href="colors.html" class="menu">🎨 Colors</a>
-			<a href="calendar.html" class="menu">📆 Calendar</a>
-			<a href="clock.html" class="menu">🕐 Clock</a>
-			<a href="ascii.html" class="menu">🔷 ASCII Code</a>
-			<a href="bingo.html" class="menu">🟠 Bingo!!</a>
-			<p> </p>
-			<header class="brand">
-				<div class="brandIcon">😀</div>
-				<div>
-					<h1>Emojis</h1>
-					<p class="subtitle">Collection of icons to copy and use</p>
+		<header class="top-panel">
+			<div class="top-panel-inner">
+				<nav class="menu-div">
+					<a href="index.html" class="menu">🛠️ Tools</a>
+					<a href="colors.html" class="menu">🎨 Colors</a>
+					<a href="calendar.html" class="menu">📆 Calendar</a>
+					<a href="clock.html" class="menu">🕐 Clock</a>
+					<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+					<a href="bingo.html" class="menu">🟠 Bingo!!</a>
+				</nav>
+
+				<div class="top-heading">
+					<div class="brandIcon">😀</div>
+					<div>
+						<h1>Emojis</h1>
+						<p class="subtitle">
+							Collection of icons to copy and use
+						</p>
+					</div>
 				</div>
-			</header>
-			<div class="toolbar">
-				<input id="search" type="search" placeholder="Search for an emoji (you can paste one here…)" aria-label="Search for emojis">				
-				<button class="action" id="copyAll" type="button">Copy all</button>
+
+				<div class="toolbar">
+					<input
+						id="search"
+						type="search"
+						placeholder="Search for an emoji (you can paste one here…)"
+						aria-label="Search for emojis"
+					>
+					<button class="action" id="copyAll" type="button">
+						Copy all
+					</button>
+				</div>
+				<p class="info">
+					<span id="count">0</span>
+					icons · Click on any icon to copy it.
+				</p>
 			</div>
-			<p class="info"><span id="count">0</span> icons · Click on any icon to copy it.</p>
-			<section class="emoji-grid" id="emojiGrid" aria-label="Emoji gallery"/>
-			<p class="empty" id="empty">No icons found.</p>			
+		</header>
+
+		<!-- SCROLLABLE EMOJI SECTION -->
+		<main class="board-area">
+			<div class="container">
+				<section
+					class="emoji-grid"
+					id="emojiGrid"
+					aria-label="Emoji gallery">
+				</section>
+				<p class="empty" id="empty">
+					No icons found.
+				</p>
+				<footer class="footer">
+					© 2026 Amara. All rights reserved.
+				</footer>
+			</div>
 		</main>
-		<footer class="footer">© 2026 Amara. All rights reserved.</footer>
-		<div class="toast" id="toast" role="status">Copy that!</div>
+
+		<!-- COPY MESSAGE -->
+		<div class="toast" id="toast" role="status">
+			Copied!
+		</div>
+
 		<script>
 			const emojiSource = '😀😃😄😁😆😅🤣😂🙂🙃😉😊😇🥰😍🤩😘😗😚😙😋😛😜🤪😝🤑🤗🤭🤫🤔🤨😐😑😶😏😒🙄😬😮\u200d💨🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳😎🤓🧐😕😟🙁☹️😮😯😲😳🥺😦😧😨😰😥😢😭😱😖😣😞😓😩😫😤😡😠🤬😈👿💀☠️👻👽🤖💩👋🤚🖐️✋🖖👌🤏✌️🤞🤟🤘🤙👈👉👆👇☝️👍👎✊👊🤛🤜👏🙌👐🤲🤝🙏✍️💅🤳💪🦾🦵🦶👂🦻👃👣👀👁️🧠🫀🫁👅👄👶🧒👦👧🧑👱👨👩🧓👴👵👲🧕👳\u200d♂️👳\u200d♀️👮👮\u200d♀️👷👷\u200d♀️💂💂\u200d♀️🕵️🕵️\u200d♀️👩\u200d⚕️👨\u200d⚕️👩\u200d🏫👨\u200d🏫👩\u200d💻👨\u200d💻👩\u200d🔧👨\u200d🔧👩\u200d🏭👨\u200d🏭👩\u200d🚀👨\u200d🚀👩\u200d✈️👨\u200d✈️🧑\u200d🚒👨\u200d⚖️👩\u200d⚖️🧙🧙\u200d♀️🧝🧝\u200d♀️🧛🧛\u200d♀️🧟🧟\u200d♀️💃🕺👯👯\u200d♂️👯\u200d♀️🚶🚶\u200d♀️🏃🏃\u200d♀️🧎🧎\u200d♀️🧘🧘\u200d♀️🛌🧑\u200d🦯🧑\u200d🦼🧑\u200d🦽🏇⛷️🏂🏌️🏄🚣🚵🤹🤺🤸🥋🤼🤽🤾🧗🛀👗👚🧥👔👕👖🩳👘🥻🩴👟👞👠👡👢🥾🥿🧦🧤🧣🎩🧢⛑️👒🎓💍💼👜🎒👝👛🧳🌂☂️🧵🧶💄💋👑⚽🏀🏈⚾🥎🎾🏐🏉🎱🏓🥏🏸🥊🥋🎣🎽🎿🎯🥇🥈🥉🏆🎮🕹️🎰🎲♟️🎯🧩🪀🪁🎼🎤🎧🎷🎸🎹🎺🥁🪘🎻🎬🎨🧩🎭🎪🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🚚🚛🚜🛵🏍️🛺🚲🦽🛴🛹🚏🛣️🛤️✈️🛫🛬🛩️🚁🛰️🚀⛵🚤🛳️⛴️🚢⚓🛟🧭⛽🚨🚥🚦🛑🚧🌋⛰️🏔️🗻🏕️🏖️🏜️🏝️🏞️🏟️🏛️🏗️🏘️🏙️🏚️🏠🏡🏢🏣🏤🏥🏦🏨🏩🏪🏫🏬🏭🏯🏰💒🗼🗽⛪🕌🕍⛩️🛕🕋🌃🌆🌇🌉🌅🌄🎇🎆🌠✨☀️🌤️⛅🌥️🌦️🌧️⛈️🌩️🌨️❄️☃️🌬️💨🌪️🌫️🔥💧🌊🌫️🪨🪵🌾🌿🍀🌱🌲🌳🌴🌵🌺🌸🌼💐🍄🍁🍂🍃🍇🍈🍉🍊🍋🍌🍍🥭🍎🍏🍐🍑🍒🍓🫐🥝🍅🥥🥑🍆🥔🥕🌽🌶️🥒🥬🥦🧄🧅🍄🥜🌰🍞🥐🥖🥨🥯🧀🥚🍳🥞🧇🍗🍖🥩🍔🌭🍟🍕🥪🥙🌮🌯🥗🥘🍲🍛🍣🍱🥟🍤🍙🍚🍘🍥🥠🍢🍡🍧🍨🍦🍰🎂🧁🥧🍮🍭🍬🍫🍿🍩🍪🥛🍼☕🍵🍶🍺🍻🍷🥂🍸🍹🥃🍾🧃🧉🧊🥄🍴🍽️🔪🍳❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉️☸️✡️🔯🕎☯️🔱⚛️♈♉♊♋♌♍♎♏♐♑♒♓💯✔️✖️❌➕➖➗🚫⚠️❗‼️❓❔❕🔺🔻🔸🔹🔶🔷🔳🔲▪️▫️⬛⬜◼️◻️🔘⚪⚫🔴🔵🟠🟡🟢🟣🟤🟥🟧🟨🟩🟦🟪🟫🔰⭕❎✓📶🔈🔉🔊🔇📢📣💬💭🗯️♻️⚙️🧰🔧🔨🛠️🪛🗜️⚒️⛏️🪚🔩💡🔌💻🖥️🖨️🖱️⌨️💽💾💿📀📼📷📸📹🎥📞☎️📟📠📺📻⏰⏱️⏲️🕰️🌡️🔋🪫🔦🧯📡🧭💳🧾📇📁📂📄📑📊📈📉📆📅📇🗃️🗄️📋📌📍📎🖇️📏📐✂️🖊️🖋️✏️🖌️🖍️📝📒📔📕📗📘📙📚🔖🔗🔒🔓🔐🔑🗝️🪪🏷️🎟️🎫📨📩📧📦📬📭📮🗳️🧺🧹🧽🪣🧼🪥🧻🚽🚿🛁🔑🗝️🛡️⚔️🪖🎖️🏅🏆🎗️🔨🛠️⚙️🧲🔭🧪🧬🔬🛰️🚀👤👥💾💽💿📀🛢️🗄️🗃️📁📂🖥️🖧📡🛜🔗📊📈📉📋🧮🧱🔁🔄🔃🔀⟶⟵⟷⟹↗️↘️↪️↩️🧩🔍🔎👁️👀🧭🕵️🧑\u200d💻📡🧪🔦🌱';
 			

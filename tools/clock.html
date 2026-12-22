@@ -37,7 +37,16 @@
 			transform: translateY(-4px);
             box-shadow: 0 12px 25px #23445b18;
             border-color: #B8D9EC;
-        }	
+        }
+		.menu-div {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 15px;
+			width: 100%;
+			margin: 0 auto;
+		}	
         .wrap {
             width: min(850px, 94%);
             background: #fff;
@@ -239,12 +248,14 @@
 </head>
 <body>
     <main class="wrap">
-		<a href="index.html" class="menu">🏠 Tools</a>
-		<a href="colors.html" class="menu">🎨 Colors</a>
-		<a href="calendar.html" class="menu">📆 Calendar</a>
-		<a href="emojis.html" class="menu">🏄 Emojis</a>
-		<a href="ascii.html" class="menu">🔷 ASCII Code</a>
+		<div class="menu-div">
+			<a href="index.html" class="menu">🏠 Tools</a>
+			<a href="colors.html" class="menu">🎨 Colors</a>
+			<a href="calendar.html" class="menu">📆 Calendar</a>
+			<a href="emojis.html" class="menu">🏄 Emojis</a>
+			<a href="ascii.html" class="menu">🔷 ASCII Code</a>
 			<a href="bingo.html" class="menu">🟠 Bingo!!</a>
+		</div>
         <h1>🕐 Clock</h1>
         <div class="clock">
             <div class="num" style="--r:0deg">12</div>
