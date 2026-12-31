@@ -431,7 +431,7 @@
 		<div class="menu-div">
 			<a href="index.html" class="menu">🛠️ Tools</a>
 			<a href="colors.html" class="menu">🎨 Colors</a>
-			<a href="calendar.html" class="menu">📅 Calendar</a>
+			<a href="calendar.html" class="menu">📆 Calendar</a>
 			<a href="clock.html" class="menu">🕐 Clock</a>
 			<a href="emojis.html" class="menu">🏄 Emojis</a>
 			<a href="ascii.html" class="menu">🔷 ASCII Code</a>
@@ -587,7 +587,7 @@
 
             });
 
-            // Add one empty cell to complete 7 columns x 13 rows.
+            // Add one empty cell after the last number (grid is 8 columns x 12 rows).
             const emptyCell = document.createElement("div");
             emptyCell.className = "number-cell empty-cell";
             emptyCell.setAttribute("aria-hidden", "true");
@@ -626,10 +626,10 @@
                 return false;
             }
 
-            if (end <= start) {
+            if (end < start) {
 
                 errorMessage.textContent =
-                    "Ending Number must be greater than Starting Number.";
+                    "Ending Number must be greater than or equal to Starting Number.";
 
                 return false;
             }
