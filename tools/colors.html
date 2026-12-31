@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	
-    <title>Círculo Cromático Interactivo</title>
+    <title>Colors</title>
 	
     <style>
 	    .menu {
@@ -196,8 +196,6 @@
         /* Responsivo para pantallas pequeñas */
         @media (max-width: 640px) {
             body { padding: 20px 10px; }
-            .section-row { padding: 16px; }
-            .links-grid { grid-template-columns: 1fr; }
         }
 		
 		.footer {
@@ -296,8 +294,9 @@
         canvas.addEventListener('click', function(event) {
             // Obtener coordenadas del clic relativas al canvas
             const rect = canvas.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
+            // Scale from on-screen size to canvas pixels (the canvas may be displayed smaller than 380px)
+            const x = Math.floor((event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth));
+            const y = Math.floor((event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight));
 
             // Obtener los datos del píxel (RGBA)
             const pixel = ctx.getImageData(x, y, 1, 1).data;
@@ -336,15 +335,15 @@
 		
 		// Función para Obtener la Familia
 		function family(h) {
-            if (h < 15 || h >= 345) return 'Rojo';
-            if (h < 45) return 'Naranja';
-            if (h < 75) return 'Amarillo';
-            if (h < 165) return 'Verde';
-            if (h < 195) return 'Cian';
-            if (h < 255) return 'Azul';
-            if (h < 285) return 'Violeta';
+            if (h < 15 || h >= 345) return 'Red';
+            if (h < 45) return 'Orange';
+            if (h < 75) return 'Yellow';
+            if (h < 165) return 'Green';
+            if (h < 195) return 'Cyan';
+            if (h < 255) return 'Blue';
+            if (h < 285) return 'Violet';
             if (h < 345) return 'Magenta';
-            return 'Color neutro';
+            return 'Neutral';
         }
 		
 		// Función para Obtener el código del color
@@ -426,7 +425,7 @@
 			document.getElementById('hsvText').innerText = hsvColor;
 			document.getElementById('cmykText').innerText = cmykColor;
 			document.getElementById('family').textContent = family(v.h);
-			document.getElementById('light').textContent = v.l < 25 ? 'Muy oscuro' : v.l < 50 ? 'Oscuro' : v.l < 75 ? 'Claro' : 'Muy claro';
+			document.getElementById('light').textContent = v.l < 25 ? 'Very dark' : v.l < 50 ? 'Dark' : v.l < 75 ? 'Light' : 'Very light';
 		}
 		
 		// Función para Obtener los valores del HEX

@@ -133,12 +133,6 @@
             border-color: #B8D9EC;
         }
 		
-        .footer {
-            text-align: center;
-            margin-top: 28px;
-            color: #8a9aa5;
-            font-size: 13px;
-        }
 
         @media (max-width: 600px) {
             .container {
@@ -156,54 +150,9 @@
             }
         }
 
-        /* Estilo base de las tarjetas de URL */
-        .link-card {
-            display: flex;
-            flex-direction: column;
-            padding: 16px;
-            background-color: var(--bg-main);
-            border: 2px solid transparent; /* Reserva el espacio para que no brinque al hacer hover */
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: all 0.25s ease;
-        }
-
-        .link-card .title {
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-
-        .link-card .url-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* EFECTO HOVER SOLICITADO: Fondo celeste claro y borde celeste */
-        .link-card:hover {
-            background-color: var(--hover-bg);
-            border-color: var(--hover-border);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
-        }
-
-        .link-card:hover .title {
-            color: var(--hover-text);
-        }
-
-        .link-card:hover .url-text {
-            color: #0284c7;
-        }
-
         /* Responsivo para pantallas pequeñas */
         @media (max-width: 640px) {
             body { padding: 20px 10px; }
-            .section-row { padding: 16px; }
-            .links-grid { grid-template-columns: 1fr; }
         }
 		
 		.footer {
@@ -280,7 +229,7 @@
                     Emojis
                 </div>
                 <div class="desc">
-                    Real-time analog and digital clock
+                    Collection of icons to copy and use
                 </div>
                 <span class="open">
                     Open →
@@ -315,11 +264,9 @@
                 </span>
             </a>			
         </div>
-        <div class="footer">
-            Collection of local tools
-        </div>
 		<footer class="footer">
-		© 2026 Amara. All rights reserved.
+			Collection of local tools<br>
+			© 2026 Amara. All rights reserved.
 		</footer>		
     </main>
 </body>
